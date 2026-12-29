@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts are loaded via next/font in app/layout.tsx (self-hosted, preloaded).
+   A `@import url(fonts.googleapis.com)` used to live here, but CSS requires
+   @import to precede all other rules — after Tailwind's output it was invalid,
+   so the browser discarded it and the brand fonts never loaded at all. */
+
+:root {
+  --primary: #C85C0E;
+  --secondary: #8B4513;
+  --accent: #F2C57C;
+  --background: #FFF8E7;
+  --darkwood: #6A4E23;
+  --amber: #FFAC4A;
+  --background-gradient: radial-gradient(1200px circle at 20% 10%, rgba(255, 172, 74, 0.25), transparent 55%),
+    radial-gradient(1000px circle at 80% 20%, rgba(200, 92, 14, 0.2), transparent 60%);
+}
+
+.theme-fall {
+  --primary: #C85C0E;
+  --secondary: #8B4513;
+  --accent: #F2C57C;
+  --background: #FFF8E7;
+  --darkwood: #6A4E23;
+  --amber: #FFAC4A;
+  --background-gradient: radial-gradient(1200px circle at 20% 10%, rgba(255, 172, 74, 0.25), transparent 55%),
+    radial-gradient(1000px circle at 80% 20%, rgba(200, 92, 14, 0.2), transparent 60%);
+}
+
+.theme-winter {
+  --primary: #3A6EA5;
+  --secondary: #1F3A5F;
+  --accent: #CDEBFF;
+  --background: #F3F8FF;
+  --darkwood: #20314D;
+  --amber: #9DD6FF;
+  --background-gradient: radial-gradient(1200px circle at 15% 15%, rgba(157, 214, 255, 0.45), transparent 55%),
+    radial-gradient(900px circle at 85% 10%, rgba(58, 110, 165, 0.35), transparent 60%),
+    radial-gradient(1000px circle at 50% 80%, rgba(31, 58, 95, 0.25), transparent 60%);
+}
+
+body {
+  @apply bg-background text-secondary;
+  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  background-image: var(--background-gradient);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-fraunces), 'Fraunces', serif;
+}
+
+/* Hero artwork.
+   The seasonal photo sits on the right and dissolves into the page background
+   so the headline always lands on clean canvas rather than on the image.
+   Masking (rather than overlaying a tinted panel) keeps the dissolve neutral
+   across both the fall and winter palettes. */
+/* On narrow screens the copy spans the full width, so the photo sits behind it
+   as a faint backdrop, fading out toward the top where the headline sits. */
+.hero-art {
+  opacity: 0.26;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 30%,
+    #000 70%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 30%,
+    #000 70%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-art {
+    opacity: 1;
+    /* Stays transparent well past the copy column, so the headline never sits
+       on top of the photograph. */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.12) 24%,
+      rgba(0, 0, 0, 0.6) 44%,
+      #000 62%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.12) 24%,
+      rgba(0, 0, 0, 0.6) 44%,
+      #000 62%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art {
+    transition: none !important;
+  }
+}
+
+/* Frosted glass effect */
+.frosted-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth transitions */
+a, button, input, select, textarea {
+  transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+@keyframes winterGlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.theme-winter body {
+  animation: winterGlow 18s ease-in-out infinite;
+}
+
+.markdown-output h1,
+.markdown-output h2,
+.markdown-output h3 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--secondary);
+}
+
+.markdown-output p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.markdown-output ul,
+.markdown-output ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.markdown-output li {
+  margin-bottom: 0.25rem;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* ── Mobile & Touch improvements ───────────────────────────────── */
+
+/* Remove tap highlight on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth momentum scrolling on iOS */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* The fixed seasonal backdrop sits outside body's overflow context, so a few
+     stray pixels could drag the page sideways on narrow screens. */
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Safe area insets for notched phones (iPhone X+) */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Ensure all interactive elements are large enough for touch */
+button, a, [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Better overflow handling for pages */
+.page-container {
+  overflow-x: hidden;
+}
+
+/* Theme transition for smooth seasonal switching */
+html {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
